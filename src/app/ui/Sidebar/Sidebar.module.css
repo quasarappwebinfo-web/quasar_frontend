@@ -67,6 +67,51 @@
   color: #122033;
 }
 
+.noteBar {
+  flex: 0 0 auto;
+  padding: 0 0.7rem 0.85rem;
+}
+
+.noteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.45rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(1, 76, 189, 0.28);
+  border-radius: 0.7rem;
+  background: #014cbd;
+  color: #fff;
+  font: inherit;
+  font-size: 0.98rem;
+  cursor: pointer;
+}
+
+.noteButton:hover {
+  background: #01358a;
+}
+
+.historyLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 0.15rem;
+  border: 0;
+  background: transparent;
+  color: #014cbd;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.historyLink:hover {
+  text-decoration: underline;
+}
+
 .navItem:focus-visible {
   outline: 2px solid var(--color-brand-blue);
   outline-offset: 2px;

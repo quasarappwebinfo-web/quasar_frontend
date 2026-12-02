@@ -15,7 +15,9 @@ import {
   notifyNotificationsChanged,
   type UserNotification,
 } from '@/app/ui/Sidebar/notificationsApi'
-import { useAuth } from '@/auth'
+import { isSuperUser, useAuth } from '@/auth'
+import { NoteHistoryModal } from '@/notas/ui/NoteHistoryModal'
+import { SendNoteModal } from '@/notas/ui/SendNoteModal'
 import { changeMyPassword } from '@/identidad/api/usersApi'
 import { Alert, Button, Field, Modal, TextInput } from '@/shared/ui'
 import quasarLogo from '@/shared/assets/quasar-logo.png'
@@ -46,6 +48,8 @@ export function Sidebar({
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [passwordOpen, setPasswordOpen] = useState(false)
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [historyOpen, setHistoryOpen] = useState(false)
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [passwordError, setPasswordError] = useState<string | null>(null)
@@ -162,6 +166,31 @@ export function Sidebar({
             )
           })}
         </nav>
+
+        {isSuperUser(user) ? (
+          <div className={styles.noteBar}>
+            <button
+              type="button"
+              className={styles.noteButton}
+              onClick={() => {
+                onMobileClose?.()
+                setNoteOpen(true)
+              }}
+            >
+              Enviar nota
+            </button>
+            <button
+              type="button"
+              className={styles.historyLink}
+              onClick={() => {
+                onMobileClose?.()
+                setHistoryOpen(true)
+              }}
+            >
+              Historial
+            </button>
+          </div>
+        ) : null}
 
         <div className={styles.footer} ref={menuRef}>
           <div className={styles.divider} />
@@ -286,6 +315,8 @@ export function Sidebar({
         </Field>
         {passwordError ? <Alert tone="error">{passwordError}</Alert> : null}
       </Modal>
+      <SendNoteModal open={noteOpen} onClose={() => setNoteOpen(false)} />
+      <NoteHistoryModal open={historyOpen} onClose={() => setHistoryOpen(false)} />
     </>
   )
 }

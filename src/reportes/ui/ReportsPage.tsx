@@ -78,19 +78,17 @@ export function ReportsPage() {
         <p className={styles.eyebrow}>Operación</p>
         <h1 className={styles.title}>Reportes obras</h1>
         <p className={styles.subtitle}>
-          La liquidación sale de la asistencia ya registrada. Cada día presente
-          cuenta una vez, se multiplica por el valor día del trabajador y el
-          Excel trae también en qué obra estuvo día a día.
+          La nómina sale de la asistencia ya registrada. Cada día presente cuenta
+          una vez y se multiplica por el valor día del trabajador.
         </p>
       </header>
 
       <form className={styles.card} onSubmit={(event) => void handleDownload(event)}>
         <div>
-          <h2 className={styles.cardTitle}>Liquidación de asistencia</h2>
+          <h2 className={styles.cardTitle}>Nómina de trabajadores</h2>
           <p className={styles.lead}>
-            El valor día y la cuenta Nequi se toman de cada trabajador en RRHH.
-            El archivo lleva el logo de Quasar, el resumen a pagar y la hoja
-            día a día.
+            El Excel trae cada semana con el día a día, el valor día y el cierre
+            de la quincena. Puede ser de una obra o de todas.
           </p>
         </div>
         <div className={styles.grid}>

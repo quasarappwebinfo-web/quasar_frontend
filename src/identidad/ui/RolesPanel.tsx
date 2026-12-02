@@ -157,7 +157,7 @@ export function RolesPanel() {
         <p className={styles.empty}>No hay roles.</p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Rol</th>
@@ -181,11 +181,11 @@ export function RolesPanel() {
                         </span>
                       </div>
                     </td>
-                    <td>{system ? 'Rol de sistema' : 'Rol de acceso'}</td>
-                    <td>
+                    <td data-label="Tipo">{system ? 'Rol de sistema' : 'Rol de acceso'}</td>
+                    <td data-label="Estado">
                       <StatusPill active={role.isActive === 1} />
                     </td>
-                    <td>
+                    <td data-label="Acciones">
                       <RowMenu
                         items={[
                           {

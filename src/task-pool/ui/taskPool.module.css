@@ -1180,6 +1180,12 @@
     flex: 1 1 calc(50% - 0.55rem);
   }
 
+  .searchBox input,
+  .filterField select,
+  .filterField input {
+    font-size: 16px;
+  }
+
   .phoneTable {
     min-width: 0;
   }
@@ -1205,14 +1211,25 @@
     border-bottom: 1px solid #eef2f6;
   }
 
+  .tableCard:has(.phoneTable) {
+    overflow: visible;
+  }
+
   .phoneTable td {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 0.75rem;
+    min-width: 0;
     padding: 0.22rem 0;
     border: 0;
     text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .menuBtn {
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .phoneTable td::before {
@@ -1233,5 +1250,14 @@
 
   .phoneTable td:first-child::before {
     content: none;
+  }
+
+  .phoneTable .nameCell {
+    min-width: 0;
+  }
+
+  .phoneTable .nameCell span {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }

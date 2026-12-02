@@ -255,7 +255,7 @@ export function CatalogSimplePanel({
         <p className={styles.empty}>No hay {plural.toLowerCase()}.</p>
       ) : (
         <div className={styles.tableCard}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.phoneTable}`}>
             <thead>
               <tr>
                 <th>{singular}</th>
@@ -275,15 +275,15 @@ export function CatalogSimplePanel({
                     </div>
                   </td>
                   {weightLabel ? (
-                    <td>
+                    <td data-label={weightLabel}>
                       {item.weightPercent != null ? `${item.weightPercent}%` : '—'}
                     </td>
                   ) : null}
-                  <td>{item.description || '—'}</td>
-                  <td>
+                  <td data-label="Descripción">{item.description || '—'}</td>
+                  <td data-label="Estado">
                     <StatusPill active={item.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(item) },

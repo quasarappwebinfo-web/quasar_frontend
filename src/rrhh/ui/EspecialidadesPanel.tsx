@@ -225,7 +225,7 @@ export function EspecialidadesPanel() {
         <p className={styles.empty}>No hay especialidades.</p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Especialidad</th>
@@ -247,11 +247,11 @@ export function EspecialidadesPanel() {
                         <span>{specialty.name}</span>
                       </div>
                     </td>
-                    <td>{linkedName || '—'}</td>
-                    <td>
+                    <td data-label="Cargo">{linkedName || '—'}</td>
+                    <td data-label="Estado">
                       <StatusPill active={specialty.isActive === 1} />
                     </td>
-                    <td>
+                    <td data-label="Acciones">
                       <RowMenu
                         items={[
                           { label: 'Editar', onClick: () => openEdit(specialty) },

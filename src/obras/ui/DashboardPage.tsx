@@ -8,6 +8,10 @@ import type { Obra } from '@/obras/model/types'
 import { ObraCard } from '@/obras/ui/ObraCard'
 import { ObraFormModal } from '@/obras/ui/ObraFormModal'
 import {
+  NOTES_CHANGED,
+  listNoteCounts,
+} from '@/notas/api/notasApi'
+import {
   listMyNotifications,
   markAllNotificationsRead,
   markNotificationRead,
@@ -39,6 +43,7 @@ export function DashboardPage() {
   const [error, setError] = useState<string | null>(null)
   const [formOpen, setFormOpen] = useState(false)
   const [notices, setNotices] = useState<UserNotification[]>([])
+  const [noteCounts, setNoteCounts] = useState<Record<number, number>>({})
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -85,6 +90,30 @@ export function DashboardPage() {
   useEffect(() => {
     void loadNotices()
   }, [loadNotices])
+
+  useEffect(() => {
+    let cancelled = false
+
+    function loadCounts() {
+      void listNoteCounts()
+        .then((rows) => {
+          if (cancelled) return
+          const next: Record<number, number> = {}
+          for (const row of rows) next[row.obraId] = row.count
+          setNoteCounts(next)
+        })
+        .catch(() => {
+          if (!cancelled) setNoteCounts({})
+        })
+    }
+
+    loadCounts()
+    window.addEventListener(NOTES_CHANGED, loadCounts)
+    return () => {
+      cancelled = true
+      window.removeEventListener(NOTES_CHANGED, loadCounts)
+    }
+  }, [])
 
   const kpis = useMemo(() => {
     const active = obras.filter(isObraActiveWork)
@@ -259,6 +288,7 @@ export function DashboardPage() {
               key={obra.id}
               obra={obra}
               peopleOnSite={peopleByObra[obra.id] || 0}
+              noteCount={noteCounts[obra.id] || 0}
               onOpen={(item) => navigate(`/dashboard/obras/${item.id}`)}
             />
           ))}

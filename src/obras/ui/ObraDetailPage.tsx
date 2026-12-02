@@ -22,6 +22,7 @@ import {
 } from '@/shared/lib/prepareDocument'
 import { ObraFormModal } from '@/obras/ui/ObraFormModal'
 import { AsistenciaModal } from '@/obras/ui/AsistenciaModal'
+import { ObraChecklist } from '@/obras/ui/ObraChecklist'
 import { listObraAttendance } from '@/obras/api/asistenciaApi'
 import { compareChapterNames } from '@/task-pool/lib/chapterOrder'
 import {
@@ -514,20 +515,23 @@ export function ObraDetailPage() {
             Ver tablero →
           </button>
         </article>
-        <article className={styles.kpiCard}>
-          <div className={styles.kpiTop}>
-            <div className={cn(styles.ring, styles.ringGreen)} style={{ ['--pct' as string]: 100 }}>
-              <span className={styles.ringValue}>{presentCount}</span>
+        <div className={styles.kpiSide}>
+          <article className={styles.kpiCard}>
+            <div className={styles.kpiTop}>
+              <div className={cn(styles.ring, styles.ringGreen)} style={{ ['--pct' as string]: 100 }}>
+                <span className={styles.ringValue}>{presentCount}</span>
+              </div>
+              <div>
+                <h2 className={styles.kpiTitle}>Personal Presente</h2>
+                <p className={styles.kpiHint}>Registros de hoy</p>
+              </div>
             </div>
-            <div>
-              <h2 className={styles.kpiTitle}>Personal Presente</h2>
-              <p className={styles.kpiHint}>Registros de hoy</p>
-            </div>
-          </div>
-          <button type="button" className={styles.kpiLink} onClick={() => setAsistenciaOpen(true)}>
-            Registrar llegada
-          </button>
-        </article>
+            <button type="button" className={styles.kpiLink} onClick={() => setAsistenciaOpen(true)}>
+              Registrar llegada
+            </button>
+          </article>
+          <ObraChecklist obraId={id} />
+        </div>
       </section>
 
       <section className={styles.progressCard} id="progreso">

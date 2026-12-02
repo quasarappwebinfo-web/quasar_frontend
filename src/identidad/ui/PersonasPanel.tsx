@@ -313,7 +313,7 @@ export function PersonasPanel() {
         <p className={styles.empty}>No hay personas. Crea la primera.</p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Persona</th>
@@ -335,10 +335,10 @@ export function PersonasPanel() {
                         <span>{person.name}</span>
                       </div>
                     </td>
-                    <td>{person.documentNumber}</td>
-                    <td>{isUser ? 'Sí' : '—'}</td>
-                    <td>{isWorker ? 'Sí' : '—'}</td>
-                    <td>
+                    <td data-label="Cédula">{person.documentNumber}</td>
+                    <td data-label="Usuario">{isUser ? 'Sí' : '—'}</td>
+                    <td data-label="Trabajador">{isWorker ? 'Sí' : '—'}</td>
+                    <td data-label="Acciones">
                       <RowMenu items={[{ label: 'Editar', onClick: () => openEdit(person) }]} />
                     </td>
                   </tr>

@@ -195,7 +195,7 @@ export function CategoriasPanel() {
         <p className={styles.empty}>No hay capítulos.</p>
       ) : (
         <div className={styles.tableCard}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.phoneTable}`}>
             <thead>
               <tr>
                 <th>Capítulo</th>
@@ -214,12 +214,12 @@ export function CategoriasPanel() {
                       <span>{item.name}</span>
                     </div>
                   </td>
-                  <td>{item.weightPercent != null ? `${item.weightPercent}%` : '—'}</td>
-                  <td>{item.description || '—'}</td>
-                  <td>
+                  <td data-label="% de cada zona">{item.weightPercent != null ? `${item.weightPercent}%` : '—'}</td>
+                  <td data-label="Descripción">{item.description || '—'}</td>
+                  <td data-label="Estado">
                     <StatusPill active={item.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(item) },

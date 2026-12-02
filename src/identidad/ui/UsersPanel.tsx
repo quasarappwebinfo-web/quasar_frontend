@@ -395,7 +395,7 @@ export function UsersPanel() {
         <p className={styles.empty}>No hay usuarios con ese filtro.</p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Usuario</th>
@@ -444,16 +444,16 @@ export function UsersPanel() {
                         <span>{user.username}</span>
                       </div>
                     </td>
-                    <td>{user.personName || `Persona #${user.personId}`}</td>
-                    <td>{user.email || '—'}</td>
-                    <td>
+                    <td data-label="Persona">{user.personName || `Persona #${user.personId}`}</td>
+                    <td data-label="Email">{user.email || '—'}</td>
+                    <td data-label="Rol">
                       {user.roleName || `Rol #${user.roleId}`}
                       {user.hasFullAccess ? ' · acceso total' : ''}
                     </td>
-                    <td>
+                    <td data-label="Estado">
                       <StatusPill active={user.isActive === 1} />
                     </td>
-                    <td>
+                    <td data-label="Acciones">
                       {actions.length > 0 ? (
                         <RowMenu items={actions} />
                       ) : (

@@ -181,7 +181,7 @@ export function UnidadesPanel() {
         <p className={styles.empty}>No hay unidades de medida.</p>
       ) : (
         <div className={styles.tableCard}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.phoneTable}`}>
             <thead>
               <tr>
                 <th>Símbolo</th>
@@ -199,11 +199,11 @@ export function UnidadesPanel() {
                       <span>{item.symbol}</span>
                     </div>
                   </td>
-                  <td>{item.name}</td>
-                  <td>
+                  <td data-label="Nombre">{item.name}</td>
+                  <td data-label="Estado">
                     <StatusPill active={item.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(item) },
