@@ -11,10 +11,11 @@ import styles from './DashboardPage.module.css'
 type ObraCardProps = {
   obra: Obra
   peopleOnSite?: number
+  noteCount?: number
   onOpen: (obra: Obra) => void
 }
 
-export function ObraCard({ obra, peopleOnSite = 0, onOpen }: ObraCardProps) {
+export function ObraCard({ obra, peopleOnSite = 0, noteCount = 0, onOpen }: ObraCardProps) {
   const progress = housePercent(obra.progressPercent)
   const timeline = obraTimelineLabel(obra)
   const finished = isObraFinished(obra)
@@ -28,6 +29,11 @@ export function ObraCard({ obra, peopleOnSite = 0, onOpen }: ObraCardProps) {
       onClick={() => onOpen(obra)}
     >
       <div className={styles.cover}>
+        {noteCount > 0 ? (
+          <span className={styles.noteBadge} aria-label={`${noteCount} notas sin ver`}>
+            {noteCount > 99 ? '99+' : noteCount}
+          </span>
+        ) : null}
         <img className={styles.coverImg} src={coverSrc} alt="" />
         {finished ? (
           <div className={styles.finishedOverlay}>Proyecto terminado</div>

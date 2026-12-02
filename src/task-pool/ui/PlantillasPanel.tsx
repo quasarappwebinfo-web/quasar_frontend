@@ -363,7 +363,7 @@ export function PlantillasPanel() {
         <p className={styles.empty}>No hay actividades.</p>
       ) : (
         <div className={styles.tableCard}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.phoneTable}`}>
             <thead>
               <tr>
                 <th>Actividad</th>
@@ -387,14 +387,14 @@ export function PlantillasPanel() {
                       </span>
                     </div>
                   </td>
-                  <td>{item.chapterName || '—'}</td>
-                  <td>{item.budgetActivityName || '—'}</td>
-                  <td>{item.zoneName || 'Todas las zonas'}</td>
-                  <td>{item.description || '—'}</td>
-                  <td>
+                  <td data-label="Capítulo">{item.chapterName || '—'}</td>
+                  <td data-label="Subcapítulo">{item.budgetActivityName || '—'}</td>
+                  <td data-label="Zona">{item.zoneName || 'Todas las zonas'}</td>
+                  <td data-label="Descripción">{item.description || '—'}</td>
+                  <td data-label="Estado">
                     <StatusPill active={item.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         {

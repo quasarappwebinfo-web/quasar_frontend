@@ -133,7 +133,7 @@ export function WorkPlanComparePage() {
           </div>
           <section className={styles.panel}>
             <div className={styles.tableWrap}>
-              <table className={styles.table}>
+              <table className={`${styles.table} ${styles.phoneTable}`}>
                 <thead>
                   <tr>
                     <th>Actividad (snapshot)</th>
@@ -160,7 +160,7 @@ export function WorkPlanComparePage() {
                             </p>
                           ) : null}
                         </td>
-                        <td>
+                        <td data-label="Planificado">
                           {formatPlanDate(item.plannedStartDate)} →{' '}
                           {formatPlanDate(item.plannedEndDate)}
                           <p className={styles.muted}>
@@ -178,7 +178,7 @@ export function WorkPlanComparePage() {
                               : ''}
                           </p>
                         </td>
-                        <td>
+                        <td data-label="Actual">
                           {item.currentStatus
                             ? TASK_STATUS_LABELS[
                                 item.currentStatus as TaskStatus
@@ -195,13 +195,13 @@ export function WorkPlanComparePage() {
                             {formatPlanDate(item.currentActualEnd)}
                           </p>
                         </td>
-                        <td>
+                        <td data-label="Real / delays">
                           {item.daysLostTotal ?? 0} días perdidos
                           <p className={styles.muted}>
                             {item.delayCount} retraso(s)
                           </p>
                         </td>
-                        <td>
+                        <td data-label="Diff">
                           {item.varianceNote ? (
                             <span className={styles.varNote}>
                               {item.varianceNote}

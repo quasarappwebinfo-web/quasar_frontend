@@ -600,17 +600,28 @@
     align-items: start;
   }
 
+  .logHero > * {
+    min-width: 0;
+  }
+
   .logName,
   .logTitle,
   .logLead {
     overflow-wrap: anywhere;
   }
 
-  .rangeChip {
+  .rangeChip,
+  .summaryCol {
     grid-column: 1 / -1;
     justify-content: center;
+    align-items: stretch;
     white-space: normal;
     text-align: center;
+    min-width: 0;
+  }
+
+  .summaryCol .openBtn {
+    width: 100%;
   }
 
   .logStats {

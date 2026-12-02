@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { Sidebar } from '@/app/ui/Sidebar'
 import { getSidebarIdFromPath } from '@/app/ui/Sidebar/nav'
 import { SyncBanner } from '@/sync'
+import { NotesInbox } from '@/notas/ui/NotesInbox'
 import styles from './AppShell.module.css'
 
 type AppShellProps = {
@@ -41,6 +42,7 @@ export function AppShell({ children }: AppShellProps) {
 
         <main className={styles.content}>{children}</main>
       </div>
+      <NotesInbox />
     </div>
   )
 }

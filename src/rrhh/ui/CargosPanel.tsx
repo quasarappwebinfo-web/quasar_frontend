@@ -174,7 +174,7 @@ export function CargosPanel() {
         <p className={styles.empty}>No hay cargos.</p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Cargo</th>
@@ -191,10 +191,10 @@ export function CargosPanel() {
                       <span>{position.name}</span>
                     </div>
                   </td>
-                  <td>
+                  <td data-label="Estado">
                     <StatusPill active={position.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(position) },

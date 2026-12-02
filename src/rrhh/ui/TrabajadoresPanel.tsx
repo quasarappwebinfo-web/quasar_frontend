@@ -344,7 +344,7 @@ export function TrabajadoresPanel() {
         </p>
       ) : (
         <div className={look.tableCard}>
-          <table className={look.table}>
+          <table className={`${look.table} ${look.phoneTable}`}>
             <thead>
               <tr>
                 <th>Trabajador</th>
@@ -366,18 +366,18 @@ export function TrabajadoresPanel() {
                       <span>{worker.personName || `Persona #${worker.personId}`}</span>
                     </div>
                   </td>
-                  <td>{worker.documentNumber || '—'}</td>
-                  <td>{worker.positionName || '—'}</td>
-                  <td>{worker.specialtyName || '—'}</td>
-                  <td>{worker.dailyRate != null ? formatCop(worker.dailyRate) : '—'}</td>
-                  <td>{worker.bankAccount || '—'}</td>
-                  <td>
+                  <td data-label="Cédula">{worker.documentNumber || '—'}</td>
+                  <td data-label="Cargo">{worker.positionName || '—'}</td>
+                  <td data-label="Especialidad">{worker.specialtyName || '—'}</td>
+                  <td data-label="Valor día">{worker.dailyRate != null ? formatCop(worker.dailyRate) : '—'}</td>
+                  <td data-label="Cuenta">{worker.bankAccount || '—'}</td>
+                  <td data-label="Estado">
                     <span className={worker.isActive === 1 ? look.pillOn : look.pillOff}>
                       <span className={look.pillDot} />
                       {worker.isActive === 1 ? 'Activo' : 'Baja'}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(worker) },

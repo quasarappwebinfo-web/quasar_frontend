@@ -232,7 +232,7 @@ export function ActividadesPresupuestalesPanel() {
         <p className={styles.empty}>No hay subcapítulos.</p>
       ) : (
         <div className={styles.tableCard}>
-          <table className={styles.table}>
+          <table className={`${styles.table} ${styles.phoneTable}`}>
             <thead>
               <tr>
                 <th>Subcapítulo</th>
@@ -251,12 +251,12 @@ export function ActividadesPresupuestalesPanel() {
                       <span>{item.name}</span>
                     </div>
                   </td>
-                  <td>{item.chapterName || '—'}</td>
-                  <td>{item.description || '—'}</td>
-                  <td>
+                  <td data-label="Capítulo">{item.chapterName || '—'}</td>
+                  <td data-label="Descripción">{item.description || '—'}</td>
+                  <td data-label="Estado">
                     <StatusPill active={item.isActive === 1} />
                   </td>
-                  <td>
+                  <td data-label="Acciones">
                     <RowMenu
                       items={[
                         { label: 'Editar', onClick: () => openEdit(item) },

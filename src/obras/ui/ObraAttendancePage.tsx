@@ -240,7 +240,7 @@ export function ObraAttendancePage() {
             </div>
           ) : (
             <div className={styles.tableWrap}>
-              <table className={styles.table}>
+              <table className={`${styles.table} ${styles.phoneTable}`}>
                 <thead>
                   <tr>
                     <th>Hora</th>
@@ -255,17 +255,17 @@ export function ObraAttendancePage() {
                   {rows.map((row) => (
                     <tr key={row.id}>
                       <td>{formatAttendanceTime(row.signedAt)}</td>
-                      <td>
+                      <td data-label="Nombre">
                         <strong>{row.workerName || `Trabajador #${row.workerId}`}</strong>
                         {row.documentNumber ? (
                           <span className={styles.meta}>{row.documentNumber}</span>
                         ) : null}
                       </td>
-                      <td>{row.positionName || '—'}</td>
-                      <td>{row.specialtyName || '—'}</td>
-                      <td>{row.recordedByName || '—'}</td>
+                      <td data-label="Cargo">{row.positionName || '—'}</td>
+                      <td data-label="Especialidad">{row.specialtyName || '—'}</td>
+                      <td data-label="Registrado por">{row.recordedByName || '—'}</td>
                       {canRemoveArrival ? (
-                        <td>
+                        <td data-label="Acciones">
                           <button
                             type="button"
                             className={styles.removeBtn}
