@@ -137,18 +137,22 @@ export async function fetchMe(): Promise<AuthUser> {
   return normalizeAuthUser(data)
 }
 
-export async function requestPasswordRecovery(identifier: string): Promise<void> {
+export async function requestPasswordRecovery(payload: {
+  username: string
+  email: string
+}): Promise<void> {
   const res = await fetch(apiUrl('/api/v1/auth/recuperar'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
-    body: JSON.stringify({ identifier }),
+    body: JSON.stringify(payload),
   })
   if (!res.ok) await parseError(res, 'No se pudo enviar el código')
 }
 
 export async function confirmPasswordRecovery(payload: {
-  identifier: string
+  username: string
+  email: string
   code: string
   newPassword: string
 }): Promise<void> {

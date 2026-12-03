@@ -11,13 +11,15 @@ import { Button } from '@/shared/ui'
 import styles from './LoginPage.module.css'
 
 const SENT_MESSAGE =
-  'Si el usuario tiene correo, enviamos un código. Revisa la bandeja. Si no tienes correo, pídele a un super admin que restablezca la clave.'
+  'Si el usuario y el correo coinciden con un registro activo, recibirás un código en tu bandeja de entrada en los próximos minutos. Revisa también el spam.'
 
 export function RecoverAccessPage() {
   const [step, setStep] = useState<'ask' | 'confirm' | 'done'>('ask')
-  const [identifier, setIdentifier] = useState('')
+  const [username, setUsername] = useState('')
+  const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [notice, setNotice] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -30,7 +32,10 @@ export function RecoverAccessPage() {
     setNotice(null)
     setSubmitting(true)
     try {
-      await requestPasswordRecovery(identifier.trim())
+      await requestPasswordRecovery({
+        username: username.trim(),
+        email: email.trim(),
+      })
       setNotice(SENT_MESSAGE)
       setStep('confirm')
     } catch (err) {
@@ -48,14 +53,19 @@ export function RecoverAccessPage() {
       setError('El código son 6 dígitos.')
       return
     }
-    if (newPassword.length < 8) {
-      setError('La contraseña nueva debe tener al menos 8 caracteres.')
+    if (newPassword.length < 8 || newPassword.length > 255) {
+      setError('La contraseña nueva debe tener entre 8 y 255 caracteres.')
+      return
+    }
+    if (newPassword !== confirmPassword) {
+      setError('Las contraseñas no coinciden.')
       return
     }
     setSubmitting(true)
     try {
       await confirmPasswordRecovery({
-        identifier: identifier.trim(),
+        username: username.trim(),
+        email: email.trim(),
         code: digits,
         newPassword,
       })
@@ -82,7 +92,9 @@ export function RecoverAccessPage() {
 
         {step === 'done' ? (
           <div className={styles.form}>
-            <p className={styles.notice}>Contraseña actualizada.</p>
+            <p className={styles.notice}>
+              Contraseña actualizada correctamente. Ya puedes iniciar sesión.
+            </p>
             <Link className={styles.textLink} to="/login">
               Ir al inicio de sesión
             </Link>
@@ -90,17 +102,31 @@ export function RecoverAccessPage() {
         ) : step === 'ask' ? (
           <form className={styles.form} onSubmit={askCode} noValidate>
             <p className={styles.hint}>
-              Escribe tu usuario o tu correo. Hace falta conexión. El código
-              dura 15 minutos.
+              Escribe el usuario y el correo de la misma cuenta. El código dura
+              15 minutos y llega por correo.
             </p>
             <label className={styles.field}>
-              <span>Usuario o correo</span>
+              <span>Usuario</span>
               <input
-                name="identifier"
+                name="username"
                 autoComplete="username"
                 autoFocus
-                value={identifier}
-                onChange={(event) => setIdentifier(event.target.value)}
+                maxLength={255}
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                required
+                disabled={submitting}
+              />
+            </label>
+            <label className={styles.field}>
+              <span>Correo</span>
+              <input
+                name="email"
+                type="email"
+                autoComplete="email"
+                maxLength={255}
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 required
                 disabled={submitting}
               />
@@ -113,7 +139,7 @@ export function RecoverAccessPage() {
             <Button
               type="submit"
               className={styles.submit}
-              disabled={submitting || !identifier.trim()}
+              disabled={submitting || !username.trim() || !email.trim()}
             >
               {submitting ? 'Enviando…' : 'Enviar código'}
             </Button>
@@ -147,6 +173,21 @@ export function RecoverAccessPage() {
                 onChange={(event) => setNewPassword(event.target.value)}
                 required
                 minLength={8}
+                maxLength={255}
+                disabled={submitting}
+              />
+            </label>
+            <label className={styles.field}>
+              <span>Confirmar contraseña</span>
+              <input
+                name="confirmPassword"
+                type="password"
+                autoComplete="new-password"
+                value={confirmPassword}
+                onChange={(event) => setConfirmPassword(event.target.value)}
+                required
+                minLength={8}
+                maxLength={255}
                 disabled={submitting}
               />
             </label>
@@ -165,6 +206,7 @@ export function RecoverAccessPage() {
                 setStep('ask')
                 setCode('')
                 setNewPassword('')
+                setConfirmPassword('')
                 setError(null)
               }}
             >
@@ -180,8 +222,9 @@ export function RecoverAccessPage() {
 function messageFor(err: unknown, fallback = 'No se pudo completar la solicitud.'): string {
   if (err instanceof AuthRequestError) {
     if (err.status === 429) return 'Demasiados intentos. Espera un minuto.'
-    if (err.status === 503) return err.message
-    if (err.status === 400) return 'El código no es válido o ya venció.'
+    if (err.status === 400) {
+      return 'Código inválido o expirado. Solicita uno nuevo e inténtalo otra vez.'
+    }
     return err.message || fallback
   }
   return err instanceof Error ? err.message : fallback
