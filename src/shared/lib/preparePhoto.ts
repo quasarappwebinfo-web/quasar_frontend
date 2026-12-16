@@ -48,6 +48,30 @@ async function readFileBytes(file: Blob): Promise<ArrayBuffer> {
   }
 }
 
+function yieldToUi(): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 0)
+  })
+}
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      reject(new PhotoPrepareError('La foto tardó demasiado. Prueba con otra más liviana.'))
+    }, ms)
+    work.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (err: unknown) => {
+        clearTimeout(timer)
+        reject(err)
+      },
+    )
+  })
+}
+
 function canvasToJpeg(canvas: HTMLCanvasElement, quality: number): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -74,8 +98,9 @@ async function decodeBitmap(file: Blob): Promise<ImageBitmap | null> {
   ]
   for (const options of attempts) {
     try {
-      return await createImageBitmap(file, options)
-    } catch {
+      return await withTimeout(createImageBitmap(file, options), 8000)
+    } catch (err) {
+      if (err instanceof PhotoPrepareError) continue
       // El navegador puede rechazar HEIC o la opción de escala; se prueba la siguiente.
     }
   }
@@ -83,17 +108,20 @@ async function decodeBitmap(file: Blob): Promise<ImageBitmap | null> {
 }
 
 function decodeElement(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.onload = () => resolve(img)
-    img.onerror = () =>
-      reject(
-        new PhotoPrepareError(
-          'No se pudo leer la foto. Prueba con JPEG, PNG o WebP.',
-        ),
-      )
-    img.src = url
-  })
+  return withTimeout(
+    new Promise((resolve, reject) => {
+      const img = new Image()
+      img.onload = () => resolve(img)
+      img.onerror = () =>
+        reject(
+          new PhotoPrepareError(
+            'No se pudo leer la foto. Prueba con JPEG, PNG o WebP.',
+          ),
+        )
+      img.src = url
+    }),
+    8000,
+  )
 }
 
 async function compressToJpeg(file: File): Promise<File> {
@@ -107,6 +135,11 @@ async function compressToJpeg(file: File): Promise<File> {
     width = bitmap.width
     height = bitmap.height
   } else {
+    if (file.size > 8_000_000) {
+      throw new PhotoPrepareError(
+        'La foto es demasiado pesada. Prueba con otra más liviana.',
+      )
+    }
     objectUrl = URL.createObjectURL(file)
     try {
       const img = await decodeElement(objectUrl)
@@ -136,7 +169,7 @@ async function compressToJpeg(file: File): Promise<File> {
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
     ctx.imageSmoothingEnabled = true
-    ctx.imageSmoothingQuality = 'high'
+    ctx.imageSmoothingQuality = 'medium'
     ctx.drawImage(source, 0, 0, canvas.width, canvas.height)
 
     let blob = await canvasToJpeg(canvas, JPEG_QUALITY)
@@ -154,18 +187,19 @@ async function compressToJpeg(file: File): Promise<File> {
 }
 
 export async function preparePhotoFile(file: File): Promise<File> {
-  const bytes = await readFileBytes(file)
+  await yieldToUi()
   const type = normalizeType(file.type, file.name)
-  const snapshot = new File([bytes], file.name || 'foto.jpg', {
-    type,
-    lastModified: file.lastModified || Date.now(),
-  })
-  if (
-    type === 'image/jpeg' &&
-    snapshot.size > 0 &&
-    snapshot.size <= SKIP_RECOMPRESS_BYTES
-  ) {
-    return snapshot
+  if (type === 'image/jpeg' && file.size > 0 && file.size <= SKIP_RECOMPRESS_BYTES) {
+    const bytes = await readFileBytes(file)
+    return new File([bytes], file.name || 'foto.jpg', {
+      type,
+      lastModified: file.lastModified || Date.now(),
+    })
   }
-  return compressToJpeg(snapshot)
+  try {
+    return await withTimeout(compressToJpeg(file), 20000)
+  } catch (err) {
+    if (err instanceof PhotoPrepareError) throw err
+    throw new PhotoPrepareError('No se pudo preparar la foto. Prueba con otra más liviana.')
+  }
 }

@@ -469,7 +469,7 @@ export function PhotoGalleryPage() {
           >
             ‹
           </button>
-          <div className={styles.stage}>
+          <div className={deleteOpen ? `${styles.stage} ${styles.stageDeleting}` : styles.stage}>
             <img src={openPhoto.fileUrl} alt={photoLabel(openPhoto)} />
             <div className={styles.meta}>
               <p className={styles.metaTitle}>{photoLabel(openPhoto)}</p>
